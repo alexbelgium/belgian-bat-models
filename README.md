@@ -1,6 +1,6 @@
 # How the Belgian bat models were made
 
-This repository explains how two bat sound classifiers for Belgium were built, what they were trained on, how the data were checked, and how well they work. It is written so that others can question the method, suggest better data, or find mistakes. It contains documentation only: no audio, no model files.
+This repository explains how two bat sound classifiers for Belgium were built, what they were trained on, how the data were checked, and how well they work. It is written so that others can question the method, suggest better data, or find mistakes. It contains documentation and the [list of public recordings used](data/recordings.csv), with a link or identifier for each. There is no audio and no model file.
 
 | Model | What it is | Current version | Role |
 |---|---|---|---|
@@ -50,7 +50,7 @@ The models are for hobby and research use. They do not replace an expert for imp
 |---|---|
 | [BattyBirdNET-Belgium](docs/battybirdnet-belgium.md) | How the main model works and how it was built |
 | [BSG-BAT Belgium](docs/bsg-bat-belgium.md) | How the second model was retrained, and why v3 was rejected |
-| [Data sources](docs/data-sources.md) | Where each recording comes from, licences, weights, number of files per species |
+| [Data sources](docs/data-sources.md) | Where each recording comes from and [how to get it](docs/data-sources.md#getting-the-original-recordings), licences, weights, number of files per species |
 | [Data quality](docs/data-quality.md) | How labels were made and double-checked, what was excluded, errors found |
 | [Evaluation](docs/evaluation.md) | How test data were kept apart, measures, results and their limits |
 | [Experiment log](docs/experiments.md) | What was tried, including what failed |

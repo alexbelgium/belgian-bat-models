@@ -4,7 +4,7 @@
 
 This page describes the training list of BattyBirdNET-Belgium **build 10: 25,745 recordings**. BSG-BAT Belgium v2 used an earlier list of 21,751 recordings from the same sources, except BirdWeather.
 
-No audio is redistributed here or with the models. The author, licence and identifier available for each recording are in the [per-recording credits](https://huggingface.co/alexbelgium/BattyBirdNET-Belgium/blob/main/credits_recordings.csv). Some original recordists could not be identified.
+No audio is redistributed here or with the models. The author, licence and identifier available for each recording are in the [per-recording credits](https://huggingface.co/alexbelgium/BattyBirdNET-Belgium/blob/main/credits_recordings.csv). Some original recordists could not be identified. To download the recordings again, see [below](#getting-the-original-recordings).
 
 ## Overview
 
@@ -72,6 +72,40 @@ Danish recordings from Aarhus University with the position of each call. Only th
 ### BirdWeather
 
 Clips from 117 public stations, mostly in Belgium and neighbouring countries. **BirdWeather's own species labels were not used.** In a trial of 303 clips, two blind readers confirmed none of the 166 species labels. The trial took high-confidence detections in six categories from a limited number of stations, so it is not a general accuracy figure. The clips are useful mainly as realistic noise and for pipistrelles.
+
+## Getting the original recordings
+
+**[`data/recordings.csv`](../data/recordings.csv)** lists every public recording used: 23,113 for build 10 and 20,465 for BSG-BAT Belgium v2, most of them shared. It also lists the 503 files of the disputed site. The author's garden recordings are not in the list and are not public.
+
+| Source | Where to download | What identifies a file in the list |
+|---|---|---|
+| DaSA | [dasa.naturalsciences.be](https://dasa.naturalsciences.be/) | Direct link to the audio file, and the DaSA detection number (10 files have the number only) |
+| UGent AudioMoth | [Zenodo 24526102](https://doi.org/10.5281/zenodo.24526102) | File name in the deposit |
+| Xeno-canto | [xeno-canto.org](https://xeno-canto.org) | Page of the recording (XC number) |
+| BattyBirdNET Bavaria | [Archive `Bavaria_no_noise.zip`](https://cloud.h2887844.stratoserver.net/s/5LHQSC7SWqtHSMG) shared by its author | File name in the archive, and the original page when it was found |
+| ChirosetEurope | [Zenodo 20773227](https://doi.org/10.5281/zenodo.20773227) | ChirosetEurope identifier |
+| GBIF | [iNaturalist](https://doi.org/10.15468/ab3s5x) and [Estonian Naturalists' Society](https://doi.org/10.15468/bmk3ab) datasets | Page of the observation |
+| BatSpot | [Zenodo 18977979](https://doi.org/10.5281/zenodo.18977979), folder `full_recordings` | File name in the deposit |
+| BirdWeather | [birdweather.com](https://www.birdweather.com/) | Direct link to the clip |
+
+Main columns of the list:
+
+| Column | Meaning |
+|---|---|
+| `sha256` | Checksum, to confirm that a downloaded file is the one used |
+| `label_origin` | For DaSA, how the label was decided (see [data quality](data-quality.md#dasa-software-labels-and-group-labels)) |
+| `b10_label`, `b10_label_type`, `b10_candidates` | The label used for build 10, its type, and the species it allows. The type `negative` is a bat that is not an output |
+| `b10_weight` | Source weight × region |
+| `b10_role`, `bsg_v2_role` | `cv0` to `cv3`: cross-validation part in which the file is scored. `xcv0` to `xcv3`: never scored, and not used to train the model that scores that part. `train`: training only. `test`: first test set, not used for training by BSG-BAT v2. `disputed`: left out |
+| `split_group` | Site, station or recordist group. Files of one group stay together |
+| `bsg_v2_label` | The label used for BSG-BAT Belgium v2, when the file was in its list |
+
+Limits for anyone redoing the work:
+
+- **An exact copy is not possible**, because the garden recordings (2,632 files in build 10) are missing.
+- The training scripts are not published here. The method pages describe the settings.
+- Links can disappear. BirdWeather clips and the Bavarian archive are the most at risk.
+- Each source keeps its own licence and terms: check them before downloading.
 
 ## Files per species in build 10
 
