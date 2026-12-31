@@ -1,6 +1,8 @@
 # Data quality
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*Chapter 2: doubting the labels.* With the recordings collected, the next question was whether their labels could be believed.
 
 A model repeats the errors of its labels. This page explains who decided what each recording contains, how that was checked, and what was found to be wrong.
 

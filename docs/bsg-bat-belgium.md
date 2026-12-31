@@ -1,6 +1,8 @@
 # BSG-BAT Belgium
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*Chapter 3, second route: a network made for bats.* Would a network designed for bats do better than a bird model, once adapted to the same area?
 
 Current version: **v2**, published 17 December 2026, experimental. [Model and model card](https://huggingface.co/alexbelgium/BSG-BAT-Belgium).
 

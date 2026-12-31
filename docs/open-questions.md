@@ -1,6 +1,8 @@
 # Open questions
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*The next chapter.* What remains uncertain, and where local knowledge would change the story most.
 
 These are the points where outside review would help most. Please open an [issue](../../../issues) with the number of the question.
 

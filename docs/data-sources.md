@@ -1,6 +1,8 @@
 # Data sources
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*Chapter 1: finding recordings from here.* To tune a model to Belgium, the first need was Belgian recordings, then enough others to fill the gaps.
 
 This page describes the training list of BattyBirdNET-Belgium **build 10: 25,745 recordings**. BSG-BAT Belgium v2 used an earlier list of 21,751 recordings from the same sources, except BirdWeather.
 

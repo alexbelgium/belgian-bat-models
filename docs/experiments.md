@@ -1,6 +1,8 @@
 # Experiment log
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*Chapter 4, continued: what was tried and what failed.* Most of the way to a local model was made of small tests, many of them unsuccessful.
 
 What was tried, including what did not work. "Points" are differences in the [species score](evaluation.md#words-used), and square brackets give the 95 % interval.
 

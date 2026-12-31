@@ -1,6 +1,8 @@
 # Evaluation
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*Chapter 4: trying to prove it wrong.* A model tuned to one area can look good for the wrong reasons. This page explains how that was tested.
 
 ## Words used
 
@@ -45,6 +47,8 @@ Build 6 at threshold 0.5, on 62 site groups, without the [disputed site](data-qu
 | Original BSG-BAT (0.9) | 68 % | 38 % | 13 % |
 
 With the disputed site, build 6 has 74 % detected, 72 % species score and 9 % false alarms. BatSpot then detects more bats (92 %), with 68 % false alarms.
+
+On the garden part of the same test, the Bavarian model reported a bat in 48 % of 100 noise clips, and build 6 in 10 %. These clips had been saved because a detector reacted, and their labels come from BioSonic.
 
 Read this table with care:
 

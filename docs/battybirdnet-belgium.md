@@ -1,6 +1,8 @@
 # BattyBirdNET-Belgium
 
-[Back to the summary](../README.md)
+[Back to the story](../README.md)
+
+*Chapter 3, first route: a bird model that listens to bats.* The aim was a model for Belgian bats that BirdNET-Go could run live on a small home computer.
 
 Current version: **build 10**, published 23 December 2026. [Model and model card](https://huggingface.co/alexbelgium/BattyBirdNET-Belgium).
 
