@@ -46,11 +46,27 @@ Build 6 at threshold 0.5, on 62 site groups, without the [disputed site](data-qu
 | BatSpot (0.5) | 88 % | 47 % | 67 % |
 | Original BSG-BAT (0.9) | 68 % | 38 % | 13 % |
 
-With the disputed site, build 6 has 74 % detected, 72 % species score and 9 % false alarms. BatSpot then detects more bats (92 %), with 68 % false alarms.
+With the disputed site included (all 63 groups):
 
-On the garden part of the same test, the Bavarian model reported a bat in 48 % of 100 noise clips, and build 6 in 10 %. These clips had been saved because a detector reacted, and their labels come from BioSonic.
+| Model | Bat detected | Species score | False alarms |
+|---|---:|---:|---:|
+| **BattyBirdNET-Belgium build 6** (0.5) | 74 % | 72 % | 9 % |
+| BattyBirdNET Bavaria (0.7) | 59 % | 42 % | 19 % |
+| BatSpot (0.5) | 92 % | 41 % | 68 % |
+| Original BSG-BAT (0.9) | 55 % | 32 % | 15 % |
 
-Read this table with care:
+Garden part of the same test:
+
+| Model | Bat detected | Species score | False alarms |
+|---|---:|---:|---:|
+| **BattyBirdNET-Belgium build 6** (0.5) | 97 % | 97 % | 10 % |
+| BattyBirdNET Bavaria (0.7) | 92 % | 63 % | 48 % |
+| BatSpot (0.5) | 82 % | 80 % | 20 % |
+| Original BSG-BAT (0.9) | 37 % | 16 % | 10 % |
+
+The garden score covers only four species. Its clips had been saved because a detector reacted, and the labels, including those of all 100 noise clips, come from BioSonic.
+
+Read these tables with care:
 
 - The other models were not made for Belgium. A species they do not know counts as an error, which explains part of the gap.
 - Each is shown at one usual threshold, not at equal noise. BatSpot and BSG-BAT ran through re-written sound processing, not their original software. These are not official results for those models.
