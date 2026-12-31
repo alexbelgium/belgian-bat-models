@@ -110,10 +110,10 @@ What this project would suggest, from its own experience:
 
 The story is not finished, and field knowledge of bat calls is what it lacks most. You do not need to know machine learning to help. See the [open questions](docs/open-questions.md) and [how to contribute](CONTRIBUTING.md), or open an [issue](../../issues) to challenge a choice, report an error or suggest a data source.
 
-This repository holds the explanations and the [list of public recordings used](data/recordings.csv). It contains no audio, model files or training scripts. The models currently run in [a fork of BirdNET-Go](https://github.com/alexbelgium/birdnet-go).
+This repository holds the explanations, the [list of public recordings used](data/recordings.csv) and the [training scripts](scripts/README.md). It contains no audio or model files. The models currently run in [a fork of BirdNET-Go](https://github.com/alexbelgium/birdnet-go).
 
 ## Credits and licence
 
-This work rests on BirdNET, BattyBirdNET, BSG-BAT, BirdNET-Go and many recordists. See [data sources](docs/data-sources.md) and the full [credits file](https://huggingface.co/alexbelgium/BattyBirdNET-Belgium/blob/main/CREDITS.md). The text here is under CC BY 4.0. The models are under CC BY-NC-SA 4.0, for non-commercial use only.
+This work rests on BirdNET, BattyBirdNET, BSG-BAT, BirdNET-Go and many recordists. See [data sources](docs/data-sources.md) and the full [credits file](https://huggingface.co/alexbelgium/BattyBirdNET-Belgium/blob/main/CREDITS.md). The text here is under CC BY 4.0, and the code in `scripts/` under the [MIT licence](scripts/LICENSE). The models are under CC BY-NC-SA 4.0, for non-commercial use only.
 
 AI assistants (Claude and OpenAI Codex) did much of the coding, analysis, blind clip reading and drafting, under the author's direction. The author made the decisions on data, adoption and publication.

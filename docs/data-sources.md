@@ -100,12 +100,14 @@ Main columns of the list:
 | `b10_weight` | Source weight × region |
 | `b10_role`, `bsg_v2_role` | `cv0` to `cv3`: cross-validation part in which the file is scored. `xcv0` to `xcv3`: never scored, and not used to train the model that scores that part. `train`: training only. `test`: first test set, not used for training by BSG-BAT v2. `disputed`: left out |
 | `split_group` | Site, station or recordist group. Files of one group stay together |
-| `bsg_v2_label` | The label used for BSG-BAT Belgium v2, when the file was in its list |
+| `bsg_v2_label`, `bsg_v2_label_type`, `bsg_v2_candidates` | The same for BSG-BAT Belgium v2, when the file was in its list |
+| `b10_parts`, `bsg_v2_parts` | For a recording with several species, the label of each one, separated by `;` |
+| `bsg_v2_weight` | Weight of the file in BSG-BAT Belgium v2 |
 
 Limits for anyone redoing the work:
 
 - **An exact copy is not possible**, because the garden recordings (2,632 files in build 10) are missing.
-- The training scripts are not published here. The method pages describe the settings.
+- The [training scripts](../scripts/README.md) are shortened versions of those really used. They were checked against the originals, but no model was trained again on the real recordings with them.
 - Links can disappear. BirdWeather clips and the Bavarian archive are the most at risk.
 - Each source keeps its own licence and terms: check them before downloading.
 
