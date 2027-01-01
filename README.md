@@ -6,7 +6,7 @@
 
 A microphone in a Belgian garden listens every night. [BirdNET-Go](https://github.com/tphakala/birdnet-go) analyses the sound live on a small home computer, and says which bats are flying.
 
-But the available models were not made for this place. On test recordings from Belgian sites, the Bavarian model used by BirdNET-Go noticed 74 % of the bat files and averaged 47 % correct across species. On the garden's noise clips it reported a bat in 48 %. (These clips had been saved because a detector reacted, so they are harder than ordinary noise.)
+But the available models were not made for this place. On the first test recordings from Belgian sites, the Bavarian model used by BirdNET-Go noticed 74 % of the bat files and averaged 47 % correct across species. On the garden's noise clips it reported a bat in 48 %. (These clips had been saved because a detector reacted, so they are harder than ordinary noise.)
 
 Bats do not change at the border. What changes is the list of species, the background noise and the recorder. So the question was: **can a model be tuned to one area, using mostly public recordings and home equipment?**
 
@@ -54,33 +54,40 @@ Several ideas failed. A newer BirdNET network was too slow, build 7 missed too m
 
 ## Where it stands
 
-**Tuning to the area helped.** These are the models already available, against the last Belgian build scored on the same test recordings (build 6):
+**Tuning to the area helped.** Here are the three models already available and the two Belgian ones, scored on the same 7,507 recordings from Belgian sites and the garden:
 
-| On Belgian test sites | Bat noticed | Right species | False alarms |
+| Each at its usual threshold | Bat noticed | Right species | False alarms |
 |---|---:|---:|---:|
-| BattyBirdNET Bavaria | 74 % | 47 % | 17 % |
-| Original BSG-BAT | 68 % | 38 % | 13 % |
-| **BattyBirdNET-Belgium build 6** | **93 %** | **79 %** | **7 %** |
+| BattyBirdNET Bavaria | 70 % | 37 % | 19 % |
+| BattyBirdNET Europe | 90 % | 39 % | 60 % |
+| Original BSG-BAT | 81 % | 37 % | 20 % |
+| BSG-BAT Belgium v2 | **95 %** | **70 %** | 10 % |
+| **BattyBirdNET-Belgium build 10** | 94 % | **70 %** | **4 %** |
 
-| In the garden | Bat noticed | Right species | False alarms |
-|---|---:|---:|---:|
-| BattyBirdNET Bavaria | 92 % | 63 % | 48 % |
-| Original BSG-BAT | 37 % | 16 % | 10 % |
-| **BattyBirdNET-Belgium build 6** | **97 %** | **97 %** | **10 %** |
+"Right species" is the average over 16 species, and false alarms are the share of noise files. The two Belgian rows come from cross-validation: each file is scored by a model with the same recipe that had not trained on it, not by the exact published file.
 
-"Right species" is the average over species, and false alarms are the share of noise files. The comparison is not fully fair to the other models:
+The published build 10 was then compared on garden clips from nights that neither Belgian model had trained on:
 
-- They were not made for Belgium, and a species they do not know counts as an error.
-- Build 6 had learned from the same garden, in other months. That is the purpose of tuning, but it is an advantage only there.
-- Each was run at one usual threshold, and BSG-BAT through re-written sound processing, so these are not official results.
-- The garden labels come from BioSonic and the species score there covers only four species. The clips had been saved because a detector reacted.
-- One Belgian site with disputed labels is left out. [With it](docs/evaluation.md#the-first-test-set), every model scores lower, but the order is the same.
+| In the garden | Right group of bats (91 clips) | False alarms (197 noise clips) |
+|---|---:|---:|
+| BattyBirdNET Bavaria | 49 % | 39 % |
+| BattyBirdNET Europe | 44 % | 51 % |
+| Original BSG-BAT | 23 % | 34 % |
+| BSG-BAT Belgium v2 | 79 % | **0 %** |
+| **BattyBirdNET-Belgium build 10** | **86 %** | **0 %** |
 
-**The current versions are not in this table.** Build 10 has never been compared directly with these two models, because it was trained on most of these test recordings. BSG-BAT Belgium was never scored on them either.
+The comparison is not fully fair to the three other models:
+
+- They were not made for Belgium, and a species they do not know counts as an error. Some of their answers also cover two species. Counting those pairs as one raises their species score to about 45 %, and build 10's to 76 %.
+- The Belgian models had learned from the same garden microphone, in other months. That is the purpose of tuning, but it is an advantage only there.
+- The garden clips exist because a detector had reacted, probably often the Bavarian model itself. Its false alarms there are therefore likely to be overstated.
+- BSG-BAT ran through re-written sound processing, so these are not official results.
+
+Being stricter does not close the gap. With thresholds set to allow about 5 % false alarms, build 10 still gets 71 % of species right, against 29 % for Bavaria and 30 % for the original BSG-BAT. The Europe model stayed above that noise level at every threshold up to 0.99. → [Full comparison, by species](docs/evaluation.md#all-models-on-the-same-files)
 
 What later tests show:
 
-- **Common species are recognised well, others are not.** In later cross-validation, a model very close to build 10 was right for about 95 % of common pipistrelle files and 89 % of serotine files, but 56 % of Leisler's bat, 39 % of Geoffroy's bat and 11 % of grey long-eared bat files.
+- **Common species are recognised well, others are not.** In cross-validation, build 10's recipe was right for about 95 % of common pipistrelle files and 88 % of serotine files, but 56 % of Leisler's bat, 39 % of Geoffroy's bat and 11 % of grey long-eared bat files.
 - **In the garden, build 10 is a small step forward.** It found 31 of 34 pipistrelle social calls, against 27 for a comparison model, with no false alarm on 197 noise clips. Part of that gain may be chance.
 - **BSG-BAT Belgium is weaker overall in this garden**, but much better in cross-validation for the greater horseshoe bat, which was never recorded there.
 
